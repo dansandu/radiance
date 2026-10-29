@@ -1,13 +1,13 @@
 organization: dansandu
 artifact: radiance
-version: 1.0.0
+version: 2.0.0.SNAPSHOT
 dependencies:
 - organization: dansandu
   artifact: journey
-  version: 1.0.0
+  version: 2.0.0.SNAPSHOT
 - organization: dansandu
   artifact: service_runner
-  version: 1.0.0
+  version: 2.0.0.SNAPSHOT
 plugins:
 - source: praline_plugins/test.py
   scope: public
