@@ -1,0 +1,5 @@
+  Test method failed sources/test/dansandu/radiance/scenario/TestClassOptionsTest.cpp(14)
+    within TestClassOptionsTest::test_method_2 during run 1/3
+      ERROR(s) or above were logged:
+ERROR Not okay to log errors
+
