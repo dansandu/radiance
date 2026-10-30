@@ -1,0 +1,4 @@
+  Assertion failed sources/test/dansandu/radiance/scenario/CaughtSetUpAssertionFailureTest.cpp(14)
+    within CaughtSetUpAssertionFailureTest::test_method_should_not_run_after_caught_setup_assertion during setUp
+      REQUIRE(false)
+

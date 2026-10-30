@@ -1,0 +1,73 @@
+Begin test suite
+  test classes total: 1
+  test classes to run: 1
+  test classes to skip: 0
+  test methods total: 1
+  Begin test class
+    test class name: MapTest
+    test class file name: "MapTest.cpp"
+    test class line number: 7
+    test class number of runs: 1
+    test class log limit: 5
+    test methods total: 1
+    test class logging level failure: WARNING
+    Begin test class run
+      test class run index: 0
+      Begin test method
+        test method name: map_representation
+        test method line number: 10
+        Begin assertion
+          expression: someIntegersMap != anotherIntegersMap
+          line: 23
+        End assertion
+          assertion success: true
+          Binary assertion
+            first representation: {"key1"s: 123, "key2"s: 456, "key3"s: 789}
+            second representation: {"key2"s: 123, "key3"s: 0}
+            operation: !=
+        Begin assertion
+          expression: vectorMap != vectorMap
+          line: 30
+        End assertion
+          assertion success: false
+          Binary assertion
+            first representation: {"even"s: [0, 2, 4, 6], "odd"s: [1, 3, 5, 7]}
+            second representation: {"even"s: [0, 2, 4, 6], "odd"s: [1, 3, 5, 7]}
+            operation: !=
+      End test method
+        test assertions ran: 2
+        test assertions passed: 1
+        test assertions failed: 1
+        test failing logs:
+        logging success: true
+        setup status: succeeded
+        cleanup status: succeeded
+        test method success: false
+        exception type: dansandu::radiance::exception::AssertionFailureException
+        exception message: Assertion failed
+    End test class run
+      test methods passed: 0
+      test methods failed: 1
+      test assertions ran: 2
+      test assertions passed: 1
+      test assertions failed: 1
+      logging success: true
+      test class run success: false
+  End test class
+    test methods passed: 0
+    test methods failed: 1
+    test assertions ran: 2
+    test assertions passed: 1
+    test assertions failed: 1
+    logging success: true
+    test class success: false
+End test suite
+  test classes passed: 0
+  test classes failed: 1
+  test methods passed: 0
+  test methods failed: 1
+  test assertions ran: 2
+  test assertions passed: 1
+  test assertions failed: 1
+  logging success: true
+  test suite success: false
