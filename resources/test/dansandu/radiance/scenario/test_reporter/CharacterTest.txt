@@ -1,0 +1,71 @@
+Begin test suite
+  test classes total: 1
+  test classes to run: 1
+  test classes to skip: 0
+  test methods total: 1
+  Begin test class
+    test class name: CharacterTest
+    test class file name: "CharacterTest.cpp"
+    test class line number: 3
+    test class number of runs: 1
+    test class log limit: 5
+    test methods total: 1
+    test class logging level failure: WARNING
+    Begin test class run
+      test class run index: 0
+      Begin test method
+        test method name: character_representation
+        test method line number: 6
+        Begin assertion
+          expression: 'a' == 'a'
+          line: 8
+        End assertion
+          assertion success: true
+          Binary assertion
+            first representation: 'a'
+            second representation: 'a'
+            operation: ==
+        Begin assertion
+          expression: '\t' != '\n'
+          line: 10
+        End assertion
+          assertion success: true
+          Binary assertion
+            first representation: '\t'
+            second representation: '\n'
+            operation: !=
+      End test method
+        test assertions ran: 2
+        test assertions passed: 2
+        test assertions failed: 0
+        test failing logs:
+        logging success: true
+        setup status: succeeded
+        cleanup status: succeeded
+        test method success: true
+    End test class run
+      test methods passed: 1
+      test methods failed: 0
+      test assertions ran: 2
+      test assertions passed: 2
+      test assertions failed: 0
+      logging success: true
+      test class run success: true
+  End test class
+    test methods passed: 1
+    test methods failed: 0
+    test assertions ran: 2
+    test assertions passed: 2
+    test assertions failed: 0
+    logging success: true
+    test class success: true
+End test suite
+  test classes passed: 1
+  test classes failed: 0
+  test methods passed: 1
+  test methods failed: 0
+  test assertions ran: 2
+  test assertions passed: 2
+  test assertions failed: 0
+  logging success: true
+  test suite success: true

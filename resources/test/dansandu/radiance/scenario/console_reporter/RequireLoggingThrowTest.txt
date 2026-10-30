@@ -1,0 +1,5 @@
+  Assertion failed sources/test/dansandu/radiance/scenario/RequireLoggingThrowTest.cpp(46)
+    within RequireLoggingThrowTest::logs_still_go_through_after_the_require_logging_expression_throws during test method
+      an exception was thrown:
+        std::runtime_error: Expression failure
+

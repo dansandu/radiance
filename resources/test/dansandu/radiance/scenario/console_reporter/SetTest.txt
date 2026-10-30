@@ -1,0 +1,6 @@
+  Assertion failed sources/test/dansandu/radiance/scenario/SetTest.cpp(16)
+    within SetTest::set_representation during test method
+      REQUIRE(someIntegersSet == anotherIntegersSet)
+              {1, 2, 3, 4} == {3, 4, 5}
+        evaluates to false
+

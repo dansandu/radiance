@@ -1,90 +1,129 @@
 #include "dansandu/radiance/test_suite.hpp"
+#include "dansandu/journey/logging.hpp"
 #include "dansandu/radiance/common.hpp"
 #include "dansandu/radiance/exception.hpp"
 #include "dansandu/radiance/reporter.hpp"
-#include "dansandu/radiance/section_scheduler.hpp"
-
-#include <type_traits>
-#include <typeinfo>
 
 using dansandu::radiance::reporter::IReporter;
-using dansandu::radiance::section_scheduler::SectionScheduler;
-using dansandu::radiance::test_case::TestCase;
+using dansandu::radiance::test_class_descriptor::TestClassDescriptor;
 
 namespace dansandu::radiance::test_suite
 {
 
-TestSuite::TestSuite(const TestSuiteMetadata& testSuiteMetadata,
-                     const std::vector<TestCase::Descriptor>& testCaseDescriptors, IReporter& reporter)
-    : testSuiteResult_{.testSuiteMetadata = testSuiteMetadata,
-                       .testCasesRan = 0,
-                       .testCasesPassed = 0,
-                       .testCasesFailed = 0,
-                       .assertionsRan = 0,
-                       .assertionsPassed = 0,
-                       .assertionsFailed = 0,
-                       .loggingSuccess = true,
-                       .testSuiteSuccess = true},
-      testCaseDescriptors_{testCaseDescriptors},
-      reporter_{reporter}
+TestSuiteResult runTestSuite(
+    const std::set<std::string>& testClassNames,
+    const std::map<std::string, TestClassDescriptor>& testClassDescriptorsByClassName,
+    dansandu::radiance::reporter::IReporter& reporter
+)
 {
-    if (testSuiteResult_.testSuiteMetadata.testCasesBeingRun != std::ssize(testCaseDescriptors))
+    const auto testClassesTotal = static_cast<int>(testClassDescriptorsByClassName.size());
+
+    auto testClassesToRun = std::vector<const TestClassDescriptor*>{};
+
+    auto testMethodsTotal = 0;
+
+    if (testClassNames.empty())
     {
-        THROW(std::logic_error, "Metadata number of tests being run must match the number of test descriptors");
-    }
-
-    if (testSuiteResult_.testSuiteMetadata.testCasesTotal < std::ssize(testCaseDescriptors))
-    {
-        THROW(std::logic_error,
-              "Metadata total number of tests must be greater of equal to the number of test descriptors");
-    }
-
-    reporter_.testSuiteBegin(testSuiteResult_.testSuiteMetadata);
-}
-
-TestSuite::~TestSuite() noexcept
-{
-    reporter_.testSuiteEnd(testSuiteResult_);
-}
-
-void TestSuite::run()
-{
-    for (const auto& descriptor : testCaseDescriptors_)
-    {
-        ++testSuiteResult_.testCasesRan;
-
-        const auto testCaseMetadata = TestCaseMetadata{
-            .testSuiteMetadata = testSuiteResult_.testSuiteMetadata,
-            .testCaseName = descriptor.testCaseName,
-            .filePath = descriptor.filePath,
-            .lineNumber = descriptor.lineNumber,
-        };
-
-        auto testCase = TestCase{testCaseMetadata, descriptor, reporter_};
-
-        testCase.run();
-
-        if (testCase.testCaseResult().testCaseSuccess)
+        for (const auto& [testClassName, testClassDescriptor] : testClassDescriptorsByClassName)
         {
-            ++testSuiteResult_.testCasesPassed;
-        }
-        else
-        {
-            ++testSuiteResult_.testCasesFailed;
-        }
+            const auto testMethods = testClassDescriptor.getNumberOfTestMethods();
 
-        testSuiteResult_.assertionsRan += testCase.testCaseResult().assertionsRan;
-        testSuiteResult_.assertionsPassed += testCase.testCaseResult().assertionsPassed;
-        testSuiteResult_.assertionsFailed += testCase.testCaseResult().assertionsFailed;
-        testSuiteResult_.loggingSuccess = testSuiteResult_.loggingSuccess && testCase.testCaseResult().loggingSuccess;
-        testSuiteResult_.testSuiteSuccess =
-            testSuiteResult_.testSuiteSuccess && testCase.testCaseResult().testCaseSuccess;
+            if (testMethods > 0 && testClassDescriptor.getNumberOfRuns() > 0)
+            {
+                testClassesToRun.push_back(&testClassDescriptor);
+
+                testMethodsTotal += testMethods;
+            }
+            else if (testMethods <= 0)
+            {
+                LOG_WARNING("The test class '", testClassName, "' has no test methods and will be skipped");
+            }
+        }
     }
-}
+    else
+    {
+        for (const auto& testClassName : testClassNames)
+        {
+            const auto position = testClassDescriptorsByClassName.find(testClassName);
 
-const TestSuiteResult& TestSuite::testSuiteResult() const
-{
-    return testSuiteResult_;
+            if (position == testClassDescriptorsByClassName.cend())
+            {
+                THROW(std::runtime_error, "Test class '", testClassName, "' was not found");
+            }
+
+            const auto testMethods = position->second.getNumberOfTestMethods();
+
+            if (testMethods > 0)
+            {
+                if (position->second.getNumberOfRuns() <= 0)
+                {
+                    LOG_WARNING(
+                        "The test class '", testClassName,
+                        "' will run once because its invocation has been forced despite its number of runs being set "
+                        "to zero"
+                    );
+                }
+
+                testClassesToRun.push_back(&position->second);
+
+                testMethodsTotal += testMethods;
+            }
+            else
+            {
+                LOG_WARNING(
+                    "The test class '", testClassName,
+                    "' invocation cannot be forced because it has no test methods and will be skipped"
+                );
+            }
+        }
+    }
+
+    const auto testClassesToRunInteger = static_cast<int>(testClassesToRun.size());
+
+    const auto testClassesToSkip = testClassesTotal - testClassesToRunInteger;
+
+    auto testSuiteResult = TestSuiteResult{
+        .testSuiteMetadata =
+            TestSuiteMetadata{
+                .testClassesTotal = testClassesTotal,
+                .testClassesToRun = testClassesToRunInteger,
+                .testClassesToSkip = testClassesToSkip,
+                .testMethodsTotal = testMethodsTotal,
+            },
+        .testClassesPassed = 0,
+        .testClassesFailed = 0,
+        .testMethodsPassed = 0,
+        .testMethodsFailed = 0,
+        .assertionsRan = 0,
+        .assertionsPassed = 0,
+        .assertionsFailed = 0,
+        .loggingSuccess = true,
+        .testSuiteSuccess = testClassesToSkip == 0 && testClassesTotal > 0,
+    };
+
+    reporter.testSuiteBegin(testSuiteResult.testSuiteMetadata);
+
+    for (const auto testClassDescriptor : testClassesToRun)
+    {
+        const auto testClassResult = testClassDescriptor->runTestClass(testSuiteResult.testSuiteMetadata, reporter);
+
+        testSuiteResult.testClassesPassed += testClassResult.testClassSuccess;
+        testSuiteResult.testClassesFailed += !testClassResult.testClassSuccess;
+
+        testSuiteResult.testMethodsPassed += testClassResult.testMethodsPassed;
+        testSuiteResult.testMethodsFailed += testClassResult.testMethodsFailed;
+
+        testSuiteResult.assertionsRan += testClassResult.assertionsRan;
+        testSuiteResult.assertionsPassed += testClassResult.assertionsPassed;
+        testSuiteResult.assertionsFailed += testClassResult.assertionsFailed;
+
+        testSuiteResult.loggingSuccess &= testClassResult.loggingSuccess;
+        testSuiteResult.testSuiteSuccess &= testClassResult.testClassSuccess;
+    }
+
+    reporter.testSuiteEnd(testSuiteResult);
+
+    return testSuiteResult;
 }
 
 }
