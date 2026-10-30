@@ -1,0 +1,4 @@
+  Assertion failed sources/test/dansandu/radiance/scenario/ConstructorAssertionFailureTest.cpp(9)
+    within ConstructorAssertionFailureTest::test_method_should_not_run_after_a_failed_assertion_in_constructor during constuction
+      REQUIRE(false)
+
