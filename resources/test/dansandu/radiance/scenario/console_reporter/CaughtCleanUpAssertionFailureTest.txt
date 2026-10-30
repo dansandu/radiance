@@ -1,0 +1,4 @@
+  Assertion failed sources/test/dansandu/radiance/scenario/CaughtCleanUpAssertionFailureTest.cpp(13)
+    within CaughtCleanUpAssertionFailureTest::cleanup_should_still_fail_if_the_assertion_exception_is_caught during cleanUp
+      REQUIRE(false)
+

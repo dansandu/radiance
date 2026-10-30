@@ -1,0 +1,6 @@
+  Assertion failed sources/test/dansandu/radiance/scenario/ToleranceTest.cpp(26)
+    within ToleranceTest::tolerance_failure during test method
+      REQUIRE(0.0001 == Tolerance(0.01, 0.01, 0.001))
+              0.000100 == Tolerance(0.010000, relative=0.01, absolute=0.001)
+        evaluates to false
+

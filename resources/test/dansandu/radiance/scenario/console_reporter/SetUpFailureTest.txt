@@ -1,0 +1,5 @@
+  Test method failed sources/test/dansandu/radiance/scenario/SetUpFailureTest.cpp(19)
+    within SetUpFailureTest::test_method_should_not_run_after_a_failed_setup during setup
+      an exception was thrown during setup:
+        std::runtime_error: setup failed
+

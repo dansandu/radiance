@@ -13,76 +13,91 @@ template<typename T>
 struct ArgumentBinding
 {
     const T* argument;
-    std::wstring representation;
+    std::string representation;
 };
 
 template<typename T, typename U>
 auto operator==(const ArgumentBinding<T>& first, const ArgumentBinding<U>& second)
 {
-    return std::make_pair(BinaryAssertion{.firstRepresentation = first.representation,
-                                          .secondRepresentation = second.representation,
-                                          .operation = "=="},
-                          static_cast<bool>(*first.argument == *second.argument));
+    return BindingEvaluation{
+        .assertionVariant =
+            BinaryAssertion{
+                .firstRepresentation = first.representation,
+                .secondRepresentation = second.representation,
+                .operation = "=="
+            },
+        .assertionSuccess = static_cast<bool>(*first.argument == *second.argument),
+    };
 }
 
 template<typename T, typename U>
 auto operator!=(const ArgumentBinding<T>& first, const ArgumentBinding<U>& second)
 {
-    return std::make_pair(
-        BinaryAssertion{
-            .firstRepresentation = first.representation,
-            .secondRepresentation = second.representation,
-            .operation = "!=",
-        },
-        static_cast<bool>(*first.argument != *second.argument));
+    return BindingEvaluation{
+        .assertionVariant =
+            BinaryAssertion{
+                .firstRepresentation = first.representation,
+                .secondRepresentation = second.representation,
+                .operation = "!=",
+            },
+        .assertionSuccess = static_cast<bool>(*first.argument != *second.argument),
+    };
 }
 
 template<typename T, typename U>
 auto operator<(const ArgumentBinding<T>& first, const ArgumentBinding<U>& second)
 {
-    return std::make_pair(
-        BinaryAssertion{
-            .firstRepresentation = first.representation,
-            .secondRepresentation = second.representation,
-            .operation = "<",
-        },
-        static_cast<bool>(*first.argument < *second.argument));
+    return BindingEvaluation{
+        .assertionVariant =
+            BinaryAssertion{
+                .firstRepresentation = first.representation,
+                .secondRepresentation = second.representation,
+                .operation = "<",
+            },
+        .assertionSuccess = static_cast<bool>(*first.argument < *second.argument),
+    };
 }
 
 template<typename T, typename U>
 auto operator<=(const ArgumentBinding<T>& first, const ArgumentBinding<U>& second)
 {
-    return std::make_pair(
-        BinaryAssertion{
-            .firstRepresentation = first.representation,
-            .secondRepresentation = second.representation,
-            .operation = "<=",
-        },
-        static_cast<bool>(*first.argument <= *second.argument));
+    return BindingEvaluation{
+        .assertionVariant =
+            BinaryAssertion{
+                .firstRepresentation = first.representation,
+                .secondRepresentation = second.representation,
+                .operation = "<=",
+            },
+        .assertionSuccess = static_cast<bool>(*first.argument <= *second.argument),
+    };
 }
 
 template<typename T, typename U>
 auto operator>(const ArgumentBinding<T>& first, const ArgumentBinding<U>& second)
 {
-    return std::make_pair(
-        BinaryAssertion{
-            .firstRepresentation = first.representation,
-            .secondRepresentation = second.representation,
-            .operation = ">",
-        },
-        static_cast<bool>(*first.argument > *second.argument));
+    return BindingEvaluation{
+        .assertionVariant =
+            BinaryAssertion{
+                .firstRepresentation = first.representation,
+                .secondRepresentation = second.representation,
+                .operation = ">",
+            },
+        .assertionSuccess = static_cast<bool>(*first.argument > *second.argument),
+    };
 }
 
 template<typename T, typename U>
 auto operator>=(const ArgumentBinding<T>& first, const ArgumentBinding<U>& second)
 {
-    return std::make_pair(
-        BinaryAssertion{
-            .firstRepresentation = first.representation,
-            .secondRepresentation = second.representation,
-            .operation = ">=",
-        },
-        static_cast<bool>(*first.argument >= *second.argument));
+    return BindingEvaluation{
+        .assertionVariant =
+            BinaryAssertion{
+                .firstRepresentation = first.representation,
+                .secondRepresentation = second.representation,
+                .operation = ">=",
+            },
+        .assertionSuccess = static_cast<bool>(*first.argument >= *second.argument),
+    };
 }
 
 struct ArgumentBinder
@@ -92,8 +107,9 @@ struct ArgumentBinder
 template<typename T>
 auto operator<<(const ArgumentBinder, const T& argument)
 {
-    return ArgumentBinding<T>{.argument = &argument,
-                              .representation = dansandu::radiance::representation::represent(argument)};
+    return ArgumentBinding<T>{
+        .argument = &argument, .representation = dansandu::radiance::representation::represent(argument)
+    };
 }
 
 template<typename T>
@@ -105,11 +121,13 @@ auto operator>>(const T& argument, const ArgumentBinder binder)
 template<typename T>
 auto operator>>(const ArgumentBinding<T>& binding, const ArgumentBinder)
 {
-    return std::make_pair(
-        UnaryAssertion{
-            .representation = binding.representation,
-        },
-        static_cast<bool>(*binding.argument));
+    return BindingEvaluation{
+        .assertionVariant =
+            UnaryAssertion{
+                .representation = binding.representation,
+            },
+        .assertionSuccess = static_cast<bool>(*binding.argument)
+    };
 }
 
 }

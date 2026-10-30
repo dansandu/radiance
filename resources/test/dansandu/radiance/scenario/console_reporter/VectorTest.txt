@@ -1,0 +1,6 @@
+  Assertion failed sources/test/dansandu/radiance/scenario/VectorTest.cpp(24)
+    within VectorTest::vector_representation during test method
+      REQUIRE(myBinary != myBinary)
+              [0x01, 0x0A, 0xC1, 0xFF] != [0x01, 0x0A, 0xC1, 0xFF]
+        evaluates to false
+

@@ -1,0 +1,130 @@
+Begin test suite
+  test classes total: 1
+  test classes to run: 1
+  test classes to skip: 0
+  test methods total: 2
+  Begin test class
+    test class name: ToleranceTest
+    test class file name: "ToleranceTest.cpp"
+    test class line number: 5
+    test class number of runs: 1
+    test class log limit: 5
+    test methods total: 2
+    test class logging level failure: WARNING
+    Begin test class run
+      test class run index: 0
+      Begin test method
+        test method name: tolerance_success
+        test method line number: 8
+        Begin assertion
+          expression: 0.1 == Tolerance(0.1)
+          line: 10
+        End assertion
+          assertion success: true
+          Binary assertion
+            first representation: 0.100000
+            second representation: Tolerance(0.100000, relative=1e-06, absolute=1e-06)
+            operation: ==
+        Begin assertion
+          expression: 1000.0 == Tolerance(1001.0, 1.0e-3)
+          line: 12
+        End assertion
+          assertion success: true
+          Binary assertion
+            first representation: 1000.000000
+            second representation: Tolerance(1001.000000, relative=0.001, absolute=1e-06)
+            operation: ==
+        Begin assertion
+          expression: Tolerance(0.0005, 0.0, 0.001) == 0.0001
+          line: 14
+        End assertion
+          assertion success: true
+          Binary assertion
+            first representation: Tolerance(0.000500, relative=0, absolute=0.001)
+            second representation: 0.000100
+            operation: ==
+        Begin assertion
+          expression: 1000.0 == Tolerance(1001.0, 0.0005, 0.5)
+          line: 17
+        End assertion
+          assertion success: true
+          Binary assertion
+            first representation: 1000.000000
+            second representation: Tolerance(1001.000000, relative=0.0005, absolute=0.5)
+            operation: ==
+        Begin assertion
+          expression: 1000.0 != Tolerance(1100.0, 0.01)
+          line: 19
+        End assertion
+          assertion success: true
+          Binary assertion
+            first representation: 1000.000000
+            second representation: Tolerance(1100.000000, relative=0.01, absolute=1e-06)
+            operation: !=
+        Begin assertion
+          expression: Tolerance(0.01, 0.0, 0.001) != 0.0001
+          line: 21
+        End assertion
+          assertion success: true
+          Binary assertion
+            first representation: Tolerance(0.010000, relative=0, absolute=0.001)
+            second representation: 0.000100
+            operation: !=
+      End test method
+        test assertions ran: 6
+        test assertions passed: 6
+        test assertions failed: 0
+        test failing logs:
+        logging success: true
+        setup status: succeeded
+        cleanup status: succeeded
+        test method success: true
+      Begin test method
+        test method name: tolerance_failure
+        test method line number: 24
+        Begin assertion
+          expression: 0.0001 == Tolerance(0.01, 0.01, 0.001)
+          line: 26
+        End assertion
+          assertion success: false
+          Binary assertion
+            first representation: 0.000100
+            second representation: Tolerance(0.010000, relative=0.01, absolute=0.001)
+            operation: ==
+      End test method
+        test assertions ran: 1
+        test assertions passed: 0
+        test assertions failed: 1
+        test failing logs:
+        logging success: true
+        setup status: succeeded
+        cleanup status: succeeded
+        test method success: false
+        exception type: dansandu::radiance::exception::AssertionFailureException
+        exception message: Assertion failed
+    End test class run
+      test methods passed: 1
+      test methods failed: 1
+      test assertions ran: 7
+      test assertions passed: 6
+      test assertions failed: 1
+      logging success: true
+      test class run success: false
+  End test class
+    test methods passed: 1
+    test methods failed: 1
+    test assertions ran: 7
+    test assertions passed: 6
+    test assertions failed: 1
+    logging success: true
+    test class success: false
+End test suite
+  test classes passed: 0
+  test classes failed: 1
+  test methods passed: 1
+  test methods failed: 1
+  test assertions ran: 7
+  test assertions passed: 6
+  test assertions failed: 1
+  logging success: true
+  test suite success: false

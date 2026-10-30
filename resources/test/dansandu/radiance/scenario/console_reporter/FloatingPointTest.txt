@@ -1,0 +1,6 @@
+  Assertion failed sources/test/dansandu/radiance/scenario/FloatingPointTest.cpp(16)
+    within FloatingPointTest::floating_point_representation during test method
+      REQUIRE(99999.123456789012345 < 11.0)
+              99999.123457 < 11.000000
+        evaluates to false
+

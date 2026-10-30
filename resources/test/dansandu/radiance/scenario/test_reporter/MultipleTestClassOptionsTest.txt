@@ -1,0 +1,66 @@
+Begin test suite
+  test classes total: 1
+  test classes to run: 1
+  test classes to skip: 0
+  test methods total: 2
+  Begin test class
+    test class name: MultipleTestClassOptionsTest
+    test class file name: "MultipleTestClassOptionsTest.cpp"
+    test class line number: 6
+    test class number of runs: 3
+    test class log limit: 5
+    test methods total: 2
+    test class logging level failure: ERROR
+    Begin test class run
+      test class run index: 0
+      Begin test method
+        test method name: test_method_passes_when_warnings_are_logged
+        test method line number: 9
+      End test method
+        test assertions ran: 0
+        test assertions passed: 0
+        test assertions failed: 0
+        test failing logs:
+        logging success: true
+        setup status: succeeded
+        cleanup status: succeeded
+        test method success: true
+      Begin test method
+        test method name: test_method_fails_when_errors_are_logged
+        test method line number: 14
+      End test method
+        test assertions ran: 0
+        test assertions passed: 0
+        test assertions failed: 0
+        test failing logs:
+          ERROR Not okay to log errors
+        logging success: false
+        setup status: succeeded
+        cleanup status: succeeded
+        test method success: false
+    End test class run
+      test methods passed: 1
+      test methods failed: 1
+      test assertions ran: 0
+      test assertions passed: 0
+      test assertions failed: 0
+      logging success: false
+      test class run success: false
+  End test class
+    test methods passed: 1
+    test methods failed: 1
+    test assertions ran: 0
+    test assertions passed: 0
+    test assertions failed: 0
+    logging success: false
+    test class success: false
+End test suite
+  test classes passed: 0
+  test classes failed: 1
+  test methods passed: 1
+  test methods failed: 1
+  test assertions ran: 0
+  test assertions passed: 0
+  test assertions failed: 0
+  logging success: false
+  test suite success: false

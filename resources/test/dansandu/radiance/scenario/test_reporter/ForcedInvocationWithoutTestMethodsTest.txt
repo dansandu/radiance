@@ -1,0 +1,15 @@
+Begin test suite
+  test classes total: 1
+  test classes to run: 0
+  test classes to skip: 1
+  test methods total: 0
+End test suite
+  test classes passed: 0
+  test classes failed: 0
+  test methods passed: 0
+  test methods failed: 0
+  test assertions ran: 0
+  test assertions passed: 0
+  test assertions failed: 0
+  logging success: true
+  test suite success: false

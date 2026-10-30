@@ -1,0 +1,4 @@
+  Assertion failed sources/test/dansandu/radiance/scenario/CaughtAssertionFailureTest.cpp(13)
+    within CaughtAssertionFailureTest::test_method_should_still_fail_if_assertion_exception_is_caught during test method
+      REQUIRE(false)
+
