@@ -80,8 +80,17 @@
 #endif
 // clang-format on
 
+// TEST_CLASS is expanded in the consumer's test library, which must export the test class so that test discovery can
+// find its methods. The praline export macro can't be used here because praline rewrites it to the import macro when
+// packaging headers.
+#if defined(_WIN32)
+#define DANSANDU_RADIANCE_INTERNAL_TEST_CLASS_EXPORT __declspec(dllexport)
+#else
+#define DANSANDU_RADIANCE_INTERNAL_TEST_CLASS_EXPORT __attribute__((visibility("default")))
+#endif
+
 #define TEST_CLASS(className, ...)                                                                                     \
-    class PRALINE_EXPORT className                                                                                     \
+    class DANSANDU_RADIANCE_INTERNAL_TEST_CLASS_EXPORT className                                                       \
         : public ::dansandu::radiance::registered_test_class::RegisteredTestClass<                                     \
               className, __FILE__, __LINE__, ::dansandu::radiance::TestClassOptions{__VA_ARGS__}>
 
