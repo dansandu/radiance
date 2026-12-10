@@ -1,6 +1,8 @@
 #include "dansandu/radiance/representation.hpp"
 
+#include <array>
 #include <cctype>
+#include <charconv>
 #include <cmath>
 #include <iomanip>
 #include <sstream>
@@ -178,22 +180,48 @@ std::string represent(const unsigned long long value)
     return stream.str();
 }
 
+// Use the shortest representation that converts back to the same value so that values which differ only by a rounding
+// error aren't printed the same. Like Python, use the scientific notation only for very small or very large values.
+template<typename T>
+std::string representFloatingPoint(const T value)
+{
+    const auto magnitude = std::abs(value);
+
+    const auto useFixedNotation = magnitude == T{0} || (magnitude >= T{1.0e-4} && magnitude < T{1.0e16});
+
+    const auto format = useFixedNotation ? std::chars_format::fixed : std::chars_format::scientific;
+
+    auto buffer = std::array<char, 64>{};
+
+    const auto [end, error] = std::to_chars(buffer.data(), buffer.data() + buffer.size(), value, format);
+
+    auto result = std::string(buffer.data(), end);
+
+    const auto looksLikeInteger = std::isfinite(value) && result.find_first_of(".e") == std::string::npos;
+
+    if (looksLikeInteger)
+    {
+        result += ".0";
+    }
+
+    return result;
+}
+
 std::string represent(const float value)
 {
-    auto stream = std::ostringstream{};
+    auto result = representFloatingPoint(value);
 
-    stream << std::fixed << std::setprecision(6) << value << 'f';
+    if (std::isfinite(value))
+    {
+        result.push_back('f');
+    }
 
-    return stream.str();
+    return result;
 }
 
 std::string represent(const double value)
 {
-    auto stream = std::ostringstream{};
-
-    stream << std::fixed << std::setprecision(6) << value;
-
-    return stream.str();
+    return representFloatingPoint(value);
 }
 
 std::string represent(const std::string& value)
