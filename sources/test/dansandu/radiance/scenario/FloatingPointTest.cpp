@@ -15,4 +15,9 @@ public:
 
         REQUIRE(99999.123456789012345 < 11.0);
     }
+
+    TEST_METHOD(floating_point_rounding_error_representation)
+    {
+        REQUIRE(0.1 + 0.2 == 0.3);
+    }
 };

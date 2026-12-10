@@ -71,8 +71,8 @@ std::string represent(const Tolerance<T>& tolerance)
 {
     auto stream = std::ostringstream{};
 
-    stream << "Tolerance(" << represent(tolerance.target) << ", relative=" << tolerance.relative
-           << ", absolute=" << tolerance.absolute << ")";
+    stream << "Tolerance(" << represent(tolerance.target) << ", relative=" << represent(tolerance.relative)
+           << ", absolute=" << represent(tolerance.absolute) << ")";
 
     return stream.str();
 }
