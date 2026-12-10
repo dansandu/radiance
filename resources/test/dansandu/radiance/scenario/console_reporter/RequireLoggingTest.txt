@@ -1,28 +1,25 @@
-  Assertion failed sources/test/dansandu/radiance/scenario/RequireLoggingTest.cpp(25)
-    within RequireLoggingTest::test_method_fails_on_level_mismatch during test method
-      REQUIRE_LOGGING(expectedLogs_, logError(message))
-        mismatch between expected logs:
-WARNING Another error
+FAILED RequireLoggingTest::test_method_fails_on_level_mismatch
+  sources/test/dansandu/radiance/scenario/RequireLoggingTest.cpp:25
+  REQUIRE_LOGGING(expectedLogs_, logError(message))
+    expected:
+      WARNING Another error
+    actual:
+      ERROR   Another error
 
-        and actual logs:
-ERROR Another error
+FAILED RequireLoggingTest::test_method_fails_on_message_mismatch
+  sources/test/dansandu/radiance/scenario/RequireLoggingTest.cpp:32
+  REQUIRE_LOGGING(expectedLogs_, logError("Actual message"))
+    expected:
+      ERROR Expected message
+    actual:
+      ERROR Actual message
 
-  Assertion failed sources/test/dansandu/radiance/scenario/RequireLoggingTest.cpp(32)
-    within RequireLoggingTest::test_method_fails_on_message_mismatch during test method
-      REQUIRE_LOGGING(expectedLogs_, logError("Actual message"))
-        mismatch between expected logs:
-ERROR Expected message
-
-        and actual logs:
-ERROR Actual message
-
-  Assertion failed sources/test/dansandu/radiance/scenario/RequireLoggingTest.cpp(40)
-    within RequireLoggingTest::test_method_fails_on_number_of_logs_mismatch during test method
-      REQUIRE_LOGGING(expectedLogs_, logError("Some error"))
-        mismatch between expected logs:
-ERROR Some error
-ERROR Some error
-
-        and actual logs:
-ERROR Some error
+FAILED RequireLoggingTest::test_method_fails_on_number_of_logs_mismatch
+  sources/test/dansandu/radiance/scenario/RequireLoggingTest.cpp:40
+  REQUIRE_LOGGING(expectedLogs_, logError("Some error"))
+    expected:
+      ERROR Some error
+      ERROR Some error
+    actual:
+      ERROR Some error
 

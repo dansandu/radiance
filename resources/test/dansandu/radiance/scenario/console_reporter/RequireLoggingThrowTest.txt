@@ -1,5 +1,8 @@
-  Assertion failed sources/test/dansandu/radiance/scenario/RequireLoggingThrowTest.cpp(46)
-    within RequireLoggingThrowTest::logs_still_go_through_after_the_require_logging_expression_throws during test method
-      an exception was thrown:
-        std::runtime_error: Expression failure
+FAILED RequireLoggingThrowTest::logs_still_go_through_after_the_require_logging_expression_throws
+  sources/test/dansandu/radiance/scenario/RequireLoggingThrowTest.cpp:46
+  REQUIRE_LOGGING(expectedLogs, logErrorAndThrow("Logged before throw"))
+    threw std::runtime_error: Expression failure
+  sources/test/dansandu/radiance/scenario/RequireLoggingThrowTest.cpp:40
+  logged WARNING or above:
+    WARNING Logged after throw
 

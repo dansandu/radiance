@@ -1,6 +1,5 @@
-  Assertion failed sources/test/dansandu/radiance/scenario/MultipleRunsTest.cpp(17)
-    within MultipleRunsTest::unstable_test_method_fails_on_the_third_run during test method in run 3/4
-      REQUIRE(counter != 3)
-              3 != 3
-        evaluates to false
+FAILED MultipleRunsTest::unstable_test_method_fails_on_the_third_run (run 3/4)
+  sources/test/dansandu/radiance/scenario/MultipleRunsTest.cpp:17
+  REQUIRE(counter != 3)
+          3 != 3
 

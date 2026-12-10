@@ -13,6 +13,7 @@
 #include <cstdint>
 #include <string>
 #include <typeinfo>
+#include <variant>
 
 using dansandu::journey::Level;
 using dansandu::journey::logging::Logger;
@@ -122,6 +123,12 @@ void Assertion::logInvoke(
     const std::function<void()>& expression
 )
 {
+    // Set the assertion type before evaluating the expression in case it throws.
+    assertionResult_.assertionVariant = LogAssertion{
+        .expectedLogs = expectedLogs,
+        .actualLogs = {},
+    };
+
     static uint64_t uniqueId = 0;
 
     const auto reporterName = "RadianceAssertionLogTracker_" + std::to_string(uniqueId++);
@@ -136,15 +143,13 @@ void Assertion::logInvoke(
         captureExceptionMetadata(assertionResult_, expression);
     }
 
-    auto actualLogs = journeyLogsToRadianceLogs(reporter.getLoggedEntries());
+    auto& logAssertion = std::get<LogAssertion>(assertionResult_.assertionVariant);
 
-    assertionResult_.assertionVariant = LogAssertion{
-        .expectedLogs = expectedLogs,
-        .actualLogs = actualLogs,
-    };
+    logAssertion.actualLogs = journeyLogsToRadianceLogs(reporter.getLoggedEntries());
 
-    assertionResult_.assertionSuccess =
-        std::equal(expectedLogs.cbegin(), expectedLogs.cend(), actualLogs.cbegin(), actualLogs.cend());
+    assertionResult_.assertionSuccess = std::equal(
+        expectedLogs.cbegin(), expectedLogs.cend(), logAssertion.actualLogs.cbegin(), logAssertion.actualLogs.cend()
+    );
 
     if (!assertionResult_.assertionSuccess)
     {
