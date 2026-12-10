@@ -1,6 +1,5 @@
-  Assertion failed sources/test/dansandu/radiance/scenario/MapTest.cpp(30)
-    within MapTest::map_representation during test method
-      REQUIRE(vectorMap != vectorMap)
-              {"even"s: [0, 2, 4, 6], "odd"s: [1, 3, 5, 7]} != {"even"s: [0, 2, 4, 6], "odd"s: [1, 3, 5, 7]}
-        evaluates to false
+FAILED MapTest::map_representation
+  sources/test/dansandu/radiance/scenario/MapTest.cpp:30
+  REQUIRE(vectorMap != vectorMap)
+          {"even"s: [0, 2, 4, 6], "odd"s: [1, 3, 5, 7]} != {"even"s: [0, 2, 4, 6], "odd"s: [1, 3, 5, 7]}
 

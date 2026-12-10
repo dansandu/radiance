@@ -158,7 +158,7 @@ TestClassResult TestClassDescriptor::runTestClass(const TestSuiteMetadata& testS
             {
                 auto testClass = std::unique_ptr<BaseTestClass>{};
 
-                testMethodContext.setAssertionScope(AssertionScope::constuctor);
+                testMethodContext.setAssertionScope(AssertionScope::constructor);
 
                 testMethodResult.exceptionMetadata = captureException([&]() { testClass = testClassProducer_(); });
 

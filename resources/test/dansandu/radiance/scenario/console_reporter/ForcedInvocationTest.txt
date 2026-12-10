@@ -1,4 +1,4 @@
-  Assertion failed sources/test/dansandu/radiance/scenario/ForcedInvocationTest.cpp(8)
-    within ForcedInvocationTest::test_method_should_still_run_if_invocation_is_forced during test method
-      REQUIRE(false)
+FAILED ForcedInvocationTest::test_method_should_still_run_if_invocation_is_forced
+  sources/test/dansandu/radiance/scenario/ForcedInvocationTest.cpp:8
+  REQUIRE(false)
 
