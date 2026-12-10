@@ -22,8 +22,8 @@ Begin test suite
         End assertion
           assertion success: true
           Binary assertion
-            first representation: 0.100000
-            second representation: Tolerance(0.100000, relative=1e-06, absolute=1e-06)
+            first representation: 0.1
+            second representation: Tolerance(0.1, relative=1e-06, absolute=1e-06)
             operation: ==
         Begin assertion
           expression: 1000.0 == Tolerance(1001.0, 1.0e-3)
@@ -31,8 +31,8 @@ Begin test suite
         End assertion
           assertion success: true
           Binary assertion
-            first representation: 1000.000000
-            second representation: Tolerance(1001.000000, relative=0.001, absolute=1e-06)
+            first representation: 1000.0
+            second representation: Tolerance(1001.0, relative=0.001, absolute=1e-06)
             operation: ==
         Begin assertion
           expression: Tolerance(0.0005, 0.0, 0.001) == 0.0001
@@ -40,8 +40,8 @@ Begin test suite
         End assertion
           assertion success: true
           Binary assertion
-            first representation: Tolerance(0.000500, relative=0, absolute=0.001)
-            second representation: 0.000100
+            first representation: Tolerance(0.0005, relative=0.0, absolute=0.001)
+            second representation: 0.0001
             operation: ==
         Begin assertion
           expression: 1000.0 == Tolerance(1001.0, 0.0005, 0.5)
@@ -49,8 +49,8 @@ Begin test suite
         End assertion
           assertion success: true
           Binary assertion
-            first representation: 1000.000000
-            second representation: Tolerance(1001.000000, relative=0.0005, absolute=0.5)
+            first representation: 1000.0
+            second representation: Tolerance(1001.0, relative=0.0005, absolute=0.5)
             operation: ==
         Begin assertion
           expression: 1000.0 != Tolerance(1100.0, 0.01)
@@ -58,8 +58,8 @@ Begin test suite
         End assertion
           assertion success: true
           Binary assertion
-            first representation: 1000.000000
-            second representation: Tolerance(1100.000000, relative=0.01, absolute=1e-06)
+            first representation: 1000.0
+            second representation: Tolerance(1100.0, relative=0.01, absolute=1e-06)
             operation: !=
         Begin assertion
           expression: Tolerance(0.01, 0.0, 0.001) != 0.0001
@@ -67,8 +67,8 @@ Begin test suite
         End assertion
           assertion success: true
           Binary assertion
-            first representation: Tolerance(0.010000, relative=0, absolute=0.001)
-            second representation: 0.000100
+            first representation: Tolerance(0.01, relative=0.0, absolute=0.001)
+            second representation: 0.0001
             operation: !=
       End test method
         test assertions ran: 6
@@ -88,8 +88,8 @@ Begin test suite
         End assertion
           assertion success: false
           Binary assertion
-            first representation: 0.000100
-            second representation: Tolerance(0.010000, relative=0.01, absolute=0.001)
+            first representation: 0.0001
+            second representation: Tolerance(0.01, relative=0.01, absolute=0.001)
             operation: ==
       End test method
         test assertions ran: 1
