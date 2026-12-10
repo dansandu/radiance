@@ -148,7 +148,7 @@ struct TestMethodResult
 enum class AssertionScope
 {
     none,
-    constuctor,
+    constructor,
     setUp,
     testMethod,
     cleanUp,
