@@ -1,14 +1,15 @@
-  Test method failed sources/test/dansandu/radiance/scenario/LoggingFailureTest.cpp(7)
-    within LoggingFailureTest::all_logs_are_printed_below_the_limit
-      WARNING(s) or above were logged:
-WARNING first warning
-ERROR first error
+FAILED LoggingFailureTest::all_logs_are_printed_below_the_limit
+  sources/test/dansandu/radiance/scenario/LoggingFailureTest.cpp:7
+  logged WARNING or above:
+    WARNING first warning
+    ERROR   first error
 
-  Test method failed sources/test/dansandu/radiance/scenario/LoggingFailureTest.cpp(14)
-    within LoggingFailureTest::logs_below_the_limit_are_not_printed
-      WARNING(s) or above were logged (displaying first 4):
-ERROR error number 1
-ERROR error number 2
-ERROR error number 3
-ERROR error number 4
+FAILED LoggingFailureTest::logs_below_the_limit_are_not_printed
+  sources/test/dansandu/radiance/scenario/LoggingFailureTest.cpp:14
+  logged WARNING or above:
+    ERROR error number 1
+    ERROR error number 2
+    ERROR error number 3
+    ERROR error number 4
+    ... 2 more
 

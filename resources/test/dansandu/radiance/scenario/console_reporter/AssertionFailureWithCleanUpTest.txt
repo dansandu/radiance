@@ -1,4 +1,4 @@
-  Assertion failed sources/test/dansandu/radiance/scenario/AssertionFailureWithCleanUpTest.cpp(26)
-    within AssertionFailureWithCleanUpTest::cleanup_should_run_after_a_failed_test_method during test method
-      REQUIRE(false)
+FAILED AssertionFailureWithCleanUpTest::cleanup_should_run_after_a_failed_test_method
+  sources/test/dansandu/radiance/scenario/AssertionFailureWithCleanUpTest.cpp:26
+  REQUIRE(false)
 

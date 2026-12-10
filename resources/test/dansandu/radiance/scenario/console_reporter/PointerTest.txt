@@ -1,6 +1,5 @@
-  Assertion failed sources/test/dansandu/radiance/scenario/PointerTest.cpp(12)
-    within PointerTest::pointer_representation during test method
-      REQUIRE(nullptr == myVoidPointer)
-              nullptr == 0x000000000012D687
-        evaluates to false
+FAILED PointerTest::pointer_representation
+  sources/test/dansandu/radiance/scenario/PointerTest.cpp:12
+  REQUIRE(nullptr == myVoidPointer)
+          nullptr == 0x000000000012D687
 

@@ -9,6 +9,7 @@
 #include <optional>
 #include <sstream>
 #include <string>
+#include <vector>
 
 namespace dansandu::radiance::progress_bar_console_reporter
 {
@@ -38,12 +39,21 @@ public:
     void assertionEnd(const AssertionResult& assertionResult) override;
 
 private:
+    struct AssertionFailure
+    {
+        AssertionScope assertionScope = AssertionScope::none;
+        std::string location;
+        std::string description;
+        // The exception which the failed assertion propagated.
+        ExceptionMetadata exceptionMetadata;
+    };
+
     Printer progressBarPrinter_;
     Printer outputPrinter_;
     Highlighter highlighter_;
     std::ostringstream stream_;
     std::optional<dansandu::radiance::progress_bar::ProgressBar> progressBar_;
-    bool failureHandled_;
+    std::vector<AssertionFailure> assertionFailures_;
 };
 
 }

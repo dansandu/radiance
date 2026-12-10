@@ -1,12 +1,10 @@
-  Assertion failed sources/test/dansandu/radiance/scenario/FloatingPointTest.cpp(16)
-    within FloatingPointTest::floating_point_representation during test method
-      REQUIRE(99999.123456789012345 < 11.0)
-              99999.123456789 < 11.0
-        evaluates to false
+FAILED FloatingPointTest::floating_point_representation
+  sources/test/dansandu/radiance/scenario/FloatingPointTest.cpp:16
+  REQUIRE(99999.123456789012345 < 11.0)
+          99999.123456789 < 11.0
 
-  Assertion failed sources/test/dansandu/radiance/scenario/FloatingPointTest.cpp(21)
-    within FloatingPointTest::floating_point_rounding_error_representation during test method
-      REQUIRE(0.1 + 0.2 == 0.3)
-              0.30000000000000004 == 0.3
-        evaluates to false
+FAILED FloatingPointTest::floating_point_rounding_error_representation
+  sources/test/dansandu/radiance/scenario/FloatingPointTest.cpp:21
+  REQUIRE(0.1 + 0.2 == 0.3)
+          0.30000000000000004 == 0.3
 

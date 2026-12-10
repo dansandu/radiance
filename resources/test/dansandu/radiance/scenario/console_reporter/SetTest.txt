@@ -1,6 +1,5 @@
-  Assertion failed sources/test/dansandu/radiance/scenario/SetTest.cpp(16)
-    within SetTest::set_representation during test method
-      REQUIRE(someIntegersSet == anotherIntegersSet)
-              {1, 2, 3, 4} == {3, 4, 5}
-        evaluates to false
+FAILED SetTest::set_representation
+  sources/test/dansandu/radiance/scenario/SetTest.cpp:16
+  REQUIRE(someIntegersSet == anotherIntegersSet)
+          {1, 2, 3, 4} == {3, 4, 5}
 

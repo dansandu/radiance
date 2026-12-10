@@ -1,5 +1,4 @@
-  Test method failed sources/test/dansandu/radiance/scenario/ConstructionFailureTest.cpp(19)
-    within ConstructionFailureTest::test_method_should_not_run_after_a_failed_construction during contruction
-      an exception was thrown during construction:
-        std::runtime_error: construction failed
+FAILED ConstructionFailureTest::test_method_should_not_run_after_a_failed_construction
+  sources/test/dansandu/radiance/scenario/ConstructionFailureTest.cpp:6 in constructor
+  threw std::runtime_error: construction failed
 
