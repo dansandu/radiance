@@ -2,14 +2,14 @@ Begin test suite
   test classes total: 1
   test classes to run: 1
   test classes to skip: 0
-  test methods total: 1
+  test methods total: 2
   Begin test class
     test class name: FloatingPointTest
     test class file name: "FloatingPointTest.cpp"
     test class line number: 3
     test class number of runs: 1
     test class log limit: 5
-    test methods total: 1
+    test methods total: 2
     test class logging level failure: WARNING
     Begin test class run
       test class run index: 0
@@ -22,8 +22,8 @@ Begin test suite
         End assertion
           assertion success: true
           Binary assertion
-            first representation: 1000.123474f
-            second representation: 0.000000f
+            first representation: 1000.1235f
+            second representation: 0.0f
             operation: >
         Begin assertion
           expression: 99999.123456789012345 > 11.0
@@ -31,8 +31,8 @@ Begin test suite
         End assertion
           assertion success: true
           Binary assertion
-            first representation: 99999.123457
-            second representation: 11.000000
+            first representation: 99999.123456789
+            second representation: 11.0
             operation: >
         Begin assertion
           expression: -1.12345678f > -2.98765f
@@ -40,8 +40,8 @@ Begin test suite
         End assertion
           assertion success: true
           Binary assertion
-            first representation: -1.123457f
-            second representation: -2.987650f
+            first representation: -1.1234568f
+            second representation: -2.98765f
             operation: >
         Begin assertion
           expression: -1.123456789012345 > -2.987654321
@@ -49,8 +49,8 @@ Begin test suite
         End assertion
           assertion success: true
           Binary assertion
-            first representation: -1.123457
-            second representation: -2.987654
+            first representation: -1.123456789012345
+            second representation: -2.987654321
             operation: >
         Begin assertion
           expression: 99999.123456789012345 < 11.0
@@ -58,8 +58,8 @@ Begin test suite
         End assertion
           assertion success: false
           Binary assertion
-            first representation: 99999.123457
-            second representation: 11.000000
+            first representation: 99999.123456789
+            second representation: 11.0
             operation: <
       End test method
         test assertions ran: 5
@@ -72,29 +72,52 @@ Begin test suite
         test method success: false
         exception type: dansandu::radiance::exception::AssertionFailureException
         exception message: Assertion failed
+      Begin test method
+        test method name: floating_point_rounding_error_representation
+        test method line number: 19
+        Begin assertion
+          expression: 0.1 + 0.2 == 0.3
+          line: 21
+        End assertion
+          assertion success: false
+          Binary assertion
+            first representation: 0.30000000000000004
+            second representation: 0.3
+            operation: ==
+      End test method
+        test assertions ran: 1
+        test assertions passed: 0
+        test assertions failed: 1
+        test failing logs:
+        logging success: true
+        setup status: succeeded
+        cleanup status: succeeded
+        test method success: false
+        exception type: dansandu::radiance::exception::AssertionFailureException
+        exception message: Assertion failed
     End test class run
       test methods passed: 0
-      test methods failed: 1
-      test assertions ran: 5
+      test methods failed: 2
+      test assertions ran: 6
       test assertions passed: 4
-      test assertions failed: 1
+      test assertions failed: 2
       logging success: true
       test class run success: false
   End test class
     test methods passed: 0
-    test methods failed: 1
-    test assertions ran: 5
+    test methods failed: 2
+    test assertions ran: 6
     test assertions passed: 4
-    test assertions failed: 1
+    test assertions failed: 2
     logging success: true
     test class success: false
 End test suite
   test classes passed: 0
   test classes failed: 1
   test methods passed: 0
-  test methods failed: 1
-  test assertions ran: 5
+  test methods failed: 2
+  test assertions ran: 6
   test assertions passed: 4
-  test assertions failed: 1
+  test assertions failed: 2
   logging success: true
   test suite success: false
