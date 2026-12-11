@@ -6,6 +6,7 @@
 #include "dansandu/radiance/binding.hpp"
 #include "dansandu/radiance/common.hpp"
 #include "dansandu/radiance/exception.hpp"
+#include "dansandu/radiance/library_export.hpp"
 #include "dansandu/radiance/reporter.hpp"
 #include "dansandu/radiance/utility.hpp"
 
@@ -16,7 +17,7 @@
 namespace dansandu::radiance::assertion
 {
 
-class PRALINE_EXPORT Assertion
+class DANSANDU_RADIANCE_EXPORT Assertion
 {
 public:
     Assertion(const AssertionMetadata& assertionMetadata, dansandu::radiance::reporter::IReporter& reporter);

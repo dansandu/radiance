@@ -1,6 +1,7 @@
 #pragma once
 
 #include "dansandu/radiance/common.hpp"
+#include "dansandu/radiance/library_export.hpp"
 #include "dansandu/radiance/reporter.hpp"
 #include "dansandu/radiance/test_case.hpp"
 
@@ -9,7 +10,7 @@
 namespace dansandu::radiance::test_suite
 {
 
-class PRALINE_EXPORT TestSuite
+class DANSANDU_RADIANCE_EXPORT TestSuite
 {
 public:
     TestSuite(const TestSuiteMetadata& testSuiteMetadata,

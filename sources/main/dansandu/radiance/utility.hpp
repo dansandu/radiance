@@ -2,6 +2,7 @@
 
 #include "dansandu/journey/common.hpp"
 #include "dansandu/radiance/common.hpp"
+#include "dansandu/radiance/library_export.hpp"
 
 #include <filesystem>
 #include <sstream>
@@ -20,13 +21,14 @@ enum class TextHighlight
     Magenta,
 };
 
-PRALINE_EXPORT std::wstring highlightText(const std::wstring& text, const TextHighlight textHighlight);
+DANSANDU_RADIANCE_EXPORT std::wstring highlightText(const std::wstring& text, const TextHighlight textHighlight);
 
-PRALINE_EXPORT std::wstring readFile(const std::filesystem::path& filePath);
+DANSANDU_RADIANCE_EXPORT std::wstring readFile(const std::filesystem::path& filePath);
 
-PRALINE_EXPORT std::wstring removeCarriage(std::wstring text);
+DANSANDU_RADIANCE_EXPORT std::wstring removeCarriage(std::wstring text);
 
-PRALINE_EXPORT std::vector<Log> journeyLogsToRadianceLogs(const std::vector<dansandu::journey::LogEntry>& logs);
+DANSANDU_RADIANCE_EXPORT std::vector<Log>
+journeyLogsToRadianceLogs(const std::vector<dansandu::journey::LogEntry>& logs);
 
 template<typename Iterable>
 auto join(const Iterable& iterable, const std::wstring separator = L", ")

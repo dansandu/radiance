@@ -1,5 +1,6 @@
 #pragma once
 
+#include "dansandu/radiance/library_export.hpp"
 #include "dansandu/radiance/progress_bar.hpp"
 #include "dansandu/radiance/reporter.hpp"
 
@@ -9,7 +10,7 @@
 namespace dansandu::radiance::progress_bar_console_reporter
 {
 
-class PRALINE_EXPORT ProgressBarConsoleReporter : public dansandu::radiance::reporter::IReporter
+class DANSANDU_RADIANCE_EXPORT ProgressBarConsoleReporter : public dansandu::radiance::reporter::IReporter
 {
 public:
     ProgressBarConsoleReporter();

@@ -2,6 +2,7 @@
 
 #include "dansandu/journey/reporter.hpp"
 #include "dansandu/radiance/common.hpp"
+#include "dansandu/radiance/library_export.hpp"
 #include "dansandu/radiance/reporter.hpp"
 
 #include <optional>
@@ -13,7 +14,7 @@ namespace dansandu::radiance::section_scheduler
 
 class SectionScheduler;
 
-class PRALINE_EXPORT SectionScope
+class DANSANDU_RADIANCE_EXPORT SectionScope
 {
 public:
     SectionScope(const std::wstring& name, const int level, const int index);
@@ -27,7 +28,7 @@ public:
     SectionScheduler* scheduler;
 };
 
-class PRALINE_EXPORT SectionScheduler
+class DANSANDU_RADIANCE_EXPORT SectionScheduler
 {
 public:
     SectionScheduler(dansandu::radiance::reporter::IReporter& reporter);

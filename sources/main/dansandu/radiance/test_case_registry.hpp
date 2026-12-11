@@ -1,5 +1,6 @@
 #pragma once
 
+#include "dansandu/radiance/library_export.hpp"
 #include "dansandu/radiance/reporter.hpp"
 #include "dansandu/radiance/test_case.hpp"
 
@@ -9,7 +10,7 @@
 namespace dansandu::radiance::test_case_registry
 {
 
-class PRALINE_EXPORT TestCaseRegistry
+class DANSANDU_RADIANCE_EXPORT TestCaseRegistry
 {
 public:
     static TestCaseRegistry& instance();
@@ -27,6 +28,6 @@ private:
     std::vector<dansandu::radiance::test_case::TestCase::Descriptor> testCaseDescriptors_;
 };
 
-PRALINE_EXPORT int runTestSuite(const int argumentCount, const char* const* const arguments);
+DANSANDU_RADIANCE_EXPORT int runTestSuite(const int argumentCount, const char* const* const arguments);
 
 }

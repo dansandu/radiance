@@ -1,6 +1,7 @@
 #pragma once
 
 #include "dansandu/radiance/common.hpp"
+#include "dansandu/radiance/library_export.hpp"
 
 #include <chrono>
 #include <functional>
@@ -9,7 +10,7 @@
 namespace dansandu::radiance::progress_bar
 {
 
-class PRALINE_EXPORT ProgressBar
+class DANSANDU_RADIANCE_EXPORT ProgressBar
 {
 public:
     ProgressBar(const std::wstring& stageName, const int resolution, std::function<void(const std::wstring&)> printer,

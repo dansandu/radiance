@@ -1,11 +1,12 @@
 #pragma once
 
 #include "dansandu/radiance/common.hpp"
+#include "dansandu/radiance/library_export.hpp"
 
 namespace dansandu::radiance::reporter
 {
 
-class PRALINE_EXPORT IReporter
+class DANSANDU_RADIANCE_EXPORT IReporter
 {
 public:
     IReporter() = default;

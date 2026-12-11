@@ -2,6 +2,7 @@
 
 #include "dansandu/journey/utility.hpp"
 #include "dansandu/radiance/common.hpp"
+#include "dansandu/radiance/library_export.hpp"
 #include "dansandu/radiance/utility.hpp"
 
 #include <array>
@@ -16,37 +17,37 @@
 namespace dansandu::radiance::representation
 {
 
-PRALINE_EXPORT std::wstring represent(std::nullptr_t);
+DANSANDU_RADIANCE_EXPORT std::wstring represent(std::nullptr_t);
 
-PRALINE_EXPORT std::wstring represent(const bool value);
+DANSANDU_RADIANCE_EXPORT std::wstring represent(const bool value);
 
-PRALINE_EXPORT std::wstring represent(const void* const value);
+DANSANDU_RADIANCE_EXPORT std::wstring represent(const void* const value);
 
-PRALINE_EXPORT std::wstring represent(const char* const value);
+DANSANDU_RADIANCE_EXPORT std::wstring represent(const char* const value);
 
-PRALINE_EXPORT std::wstring represent(const wchar_t* const value);
+DANSANDU_RADIANCE_EXPORT std::wstring represent(const wchar_t* const value);
 
-PRALINE_EXPORT std::wstring represent(const char value);
+DANSANDU_RADIANCE_EXPORT std::wstring represent(const char value);
 
-PRALINE_EXPORT std::wstring represent(const unsigned char value);
+DANSANDU_RADIANCE_EXPORT std::wstring represent(const unsigned char value);
 
-PRALINE_EXPORT std::wstring represent(const wchar_t value);
+DANSANDU_RADIANCE_EXPORT std::wstring represent(const wchar_t value);
 
-PRALINE_EXPORT std::wstring represent(const int value);
+DANSANDU_RADIANCE_EXPORT std::wstring represent(const int value);
 
-PRALINE_EXPORT std::wstring represent(const unsigned int value);
+DANSANDU_RADIANCE_EXPORT std::wstring represent(const unsigned int value);
 
-PRALINE_EXPORT std::wstring represent(const unsigned long value);
+DANSANDU_RADIANCE_EXPORT std::wstring represent(const unsigned long value);
 
-PRALINE_EXPORT std::wstring represent(const unsigned long long value);
+DANSANDU_RADIANCE_EXPORT std::wstring represent(const unsigned long long value);
 
-PRALINE_EXPORT std::wstring represent(const float value);
+DANSANDU_RADIANCE_EXPORT std::wstring represent(const float value);
 
-PRALINE_EXPORT std::wstring represent(const double value);
+DANSANDU_RADIANCE_EXPORT std::wstring represent(const double value);
 
-PRALINE_EXPORT std::wstring represent(const std::string& value);
+DANSANDU_RADIANCE_EXPORT std::wstring represent(const std::string& value);
 
-PRALINE_EXPORT std::wstring represent(const std::wstring& value);
+DANSANDU_RADIANCE_EXPORT std::wstring represent(const std::wstring& value);
 
 template<typename T>
 std::wstring represent(const T* const value);

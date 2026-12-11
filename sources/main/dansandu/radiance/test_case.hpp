@@ -4,6 +4,7 @@
 #include "dansandu/radiance/assertion.hpp"
 #include "dansandu/radiance/common.hpp"
 #include "dansandu/radiance/exception.hpp"
+#include "dansandu/radiance/library_export.hpp"
 #include "dansandu/radiance/reporter.hpp"
 #include "dansandu/radiance/section_scheduler.hpp"
 
@@ -17,7 +18,7 @@
 namespace dansandu::radiance::test_case
 {
 
-class PRALINE_EXPORT TestCase
+class DANSANDU_RADIANCE_EXPORT TestCase
 {
 public:
     struct Descriptor
