@@ -225,7 +225,19 @@ template<typename T, typename U>
 bool operator==(const T& value, const Tolerance<U>& tolerance)
 {
     using std::abs;
-    return abs(value - tolerance.target) <= (tolerance.absolute + tolerance.relative * abs(tolerance.target));
+    // Element-wise types, such as a matrix of floats, may only combine with scalars of their own element type, so the
+    // allowed difference is computed in their floating point element type. Otherwise it's computed in double, so that
+    // integral targets aren't truncated to zero tolerance.
+    if constexpr (requires { requires std::is_floating_point_v<typename U::value_type>; })
+    {
+        using Scalar = typename U::value_type;
+        return abs(value - tolerance.target) <= static_cast<Scalar>(tolerance.absolute) +
+                                                    static_cast<Scalar>(tolerance.relative) * abs(tolerance.target);
+    }
+    else
+    {
+        return abs(value - tolerance.target) <= tolerance.absolute + tolerance.relative * abs(tolerance.target);
+    }
 }
 
 template<typename T, typename U>
