@@ -246,11 +246,12 @@ bool operator==(const Tolerance<T>& tolerance, const U& value)
     return value == tolerance;
 }
 
+// Defined as the negation of equality rather than through operator>, because element-wise types, such as matrices, may
+// be only partially ordered: a > b means every element is greater, which isn't the opposite of a <= b.
 template<typename T, typename U>
 bool operator!=(const T& value, const Tolerance<U>& tolerance)
 {
-    using std::abs;
-    return abs(value - tolerance.target) > (tolerance.absolute + tolerance.relative * abs(tolerance.target));
+    return !(value == tolerance);
 }
 
 template<typename T, typename U>

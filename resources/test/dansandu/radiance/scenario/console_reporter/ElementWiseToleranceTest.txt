@@ -1,5 +1,10 @@
 FAILED ElementWiseToleranceTest::float_elements_outside_tolerance
-  sources/test/dansandu/radiance/scenario/ElementWiseToleranceTest.cpp:73
+  sources/test/dansandu/radiance/scenario/ElementWiseToleranceTest.cpp:79
   REQUIRE(Pair<float>{1.0f, 2.0f} == Tolerance(Pair<float>{1.0f, 2.1f}))
           Pair(1.0f, 2.0f) == Tolerance(Pair(1.0f, 2.1f), relative=1e-06, absolute=1e-06)
+
+FAILED ElementWiseToleranceTest::elements_within_tolerance_are_not_different
+  sources/test/dansandu/radiance/scenario/ElementWiseToleranceTest.cpp:91
+  REQUIRE(Pair<double>{1.0, 2.0} != Tolerance(Pair<double>{1.0, 2.000001}))
+          Pair(1.0, 2.0) != Tolerance(Pair(1.0, 2.000001), relative=1e-06, absolute=1e-06)
 
