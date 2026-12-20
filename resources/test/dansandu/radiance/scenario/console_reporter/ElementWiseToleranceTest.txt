@@ -1,0 +1,5 @@
+FAILED ElementWiseToleranceTest::elements_within_tolerance_are_not_different
+  sources/test/dansandu/radiance/scenario/ElementWiseToleranceTest.cpp:70
+  REQUIRE(Pair{1.0, 2.0} != Tolerance(Pair{1.0, 2.000001}))
+          Pair(1.0, 2.0) != Tolerance(Pair(1.0, 2.000001), relative=1e-06, absolute=1e-06)
+
