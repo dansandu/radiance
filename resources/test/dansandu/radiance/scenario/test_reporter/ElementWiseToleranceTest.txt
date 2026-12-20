@@ -1,0 +1,94 @@
+Begin test suite
+  test classes total: 1
+  test classes to run: 1
+  test classes to skip: 0
+  test methods total: 2
+  Begin test class
+    test class name: ElementWiseToleranceTest
+    test class file name: "ElementWiseToleranceTest.cpp"
+    test class line number: 58
+    test class number of runs: 1
+    test class log limit: 5
+    test methods total: 2
+    test class logging level failure: WARNING
+    Begin test class run
+      test class run index: 0
+      Begin test method
+        test method name: single_element_outside_tolerance
+        test method line number: 61
+        Begin assertion
+          expression: Pair{1.0, 2.0} != Tolerance(Pair{1.0, 2.1})
+          line: 63
+        End assertion
+          assertion success: true
+          Binary assertion
+            first representation: Pair(1.0, 2.0)
+            second representation: Tolerance(Pair(1.0, 2.1), relative=1e-06, absolute=1e-06)
+            operation: !=
+        Begin assertion
+          expression: Tolerance(Pair{1.0, 2.1}) != Pair{1.0, 2.0}
+          line: 65
+        End assertion
+          assertion success: true
+          Binary assertion
+            first representation: Tolerance(Pair(1.0, 2.1), relative=1e-06, absolute=1e-06)
+            second representation: Pair(1.0, 2.0)
+            operation: !=
+      End test method
+        test assertions ran: 2
+        test assertions passed: 2
+        test assertions failed: 0
+        test failing logs:
+        logging success: true
+        setup status: succeeded
+        cleanup status: succeeded
+        test method success: true
+      Begin test method
+        test method name: elements_within_tolerance_are_not_different
+        test method line number: 68
+        Begin assertion
+          expression: Pair{1.0, 2.0} != Tolerance(Pair{1.0, 2.000001})
+          line: 70
+        End assertion
+          assertion success: false
+          Binary assertion
+            first representation: Pair(1.0, 2.0)
+            second representation: Tolerance(Pair(1.0, 2.000001), relative=1e-06, absolute=1e-06)
+            operation: !=
+      End test method
+        test assertions ran: 1
+        test assertions passed: 0
+        test assertions failed: 1
+        test failing logs:
+        logging success: true
+        setup status: succeeded
+        cleanup status: succeeded
+        test method success: false
+        exception type: dansandu::radiance::exception::AssertionFailureException
+        exception message: Assertion failed
+    End test class run
+      test methods passed: 1
+      test methods failed: 1
+      test assertions ran: 3
+      test assertions passed: 2
+      test assertions failed: 1
+      logging success: true
+      test class run success: false
+  End test class
+    test methods passed: 1
+    test methods failed: 1
+    test assertions ran: 3
+    test assertions passed: 2
+    test assertions failed: 1
+    logging success: true
+    test class success: false
+End test suite
+  test classes passed: 0
+  test classes failed: 1
+  test methods passed: 1
+  test methods failed: 1
+  test assertions ran: 3
+  test assertions passed: 2
+  test assertions failed: 1
+  logging success: true
+  test suite success: false
