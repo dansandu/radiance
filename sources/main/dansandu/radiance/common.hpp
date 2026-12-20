@@ -221,6 +221,9 @@ struct Tolerance
 template<typename A>
 Tolerance(A&& target, const double relative = 1.0e-6, const double absolute = 1.0e-6) -> Tolerance<std::decay_t<A>>;
 
+// The comparison uses <= rather than < because the allowed difference can be zero, such as when both tolerances are
+// zero or when the target is zero and only the relative tolerance is set. With <, a value wouldn't even equal itself.
+// It also includes the boundary for integers, so 11 is within an absolute tolerance of 1 from 10.
 template<typename T, typename U>
 bool operator==(const T& value, const Tolerance<U>& tolerance)
 {
