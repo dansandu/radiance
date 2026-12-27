@@ -46,7 +46,8 @@ def test(arguments: StageArguments):
         arguments.file_system.execute_and_fail_on_bad_return(
             [executable, resources['test_library'], service_name] + arguments.program_arguments['byStage']['arguments'],
             add_to_library_path=[arguments.project_structure.external_libraries_root],
-            interactive=True
+            interactive=True,
+            log_error_output=True
         )
     except ProcessExecutionException as exception:
         raise DirectUserMessageException(f"Tests failed: {exception}") from exception
