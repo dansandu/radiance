@@ -1,8 +1,6 @@
 organization: dansandu
 artifact: radiance
 version: 1.0.0.SNAPSHOT
-test_service:
-  service_name: dansandu-radiance-radiance_scenarios
 dependencies:
 - organization: dansandu
   artifact: journey
@@ -10,3 +8,8 @@ dependencies:
 - organization: dansandu
   artifact: service_runner
   version: 1.0.0.SNAPSHOT
+plugins:
+- source: praline_plugins/test.py
+  scope: public
+- source: praline_plugins/scenarios.py
+  scope: private
