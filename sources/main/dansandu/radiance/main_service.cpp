@@ -14,6 +14,7 @@ using dansandu::journey::Level;
 using dansandu::journey::logging::Logger;
 using dansandu::journey::logging::ReporterGuard;
 using dansandu::journey::reporter::LogFileReporter;
+using dansandu::journey::utility::writeToStandardError;
 using dansandu::journey::utility::writeToStandardOutput;
 using dansandu::radiance::progress_bar_console_reporter::ProgressBarConsoleReporter;
 using dansandu::radiance::test_class_registry::TestClassRegistry;
@@ -33,9 +34,12 @@ int runTestSuiteMainService(const int argumentCount, const char* const* const ar
         Logger::getGlobalInstance(), "RadianceTestSuiteLogFile", Level::debug, LogFileReporter{"unit_tests.log"}
     };
 
-    const auto printer = [](const std::string& text) { writeToStandardOutput(text, /*flush*/ true); };
+    const auto progressBarPrinter = [](const std::string& text) { writeToStandardOutput(text, /*flush*/ true); };
 
-    auto reporter = ProgressBarConsoleReporter{printer, printer, highlightText};
+    // Failures are written to the standard error so that praline can log them without the progress bar.
+    const auto failurePrinter = [](const std::string& text) { writeToStandardError(text, /*flush*/ true); };
+
+    auto reporter = ProgressBarConsoleReporter{progressBarPrinter, failurePrinter, highlightText};
 
     const auto libraryName = arguments[1];
 
